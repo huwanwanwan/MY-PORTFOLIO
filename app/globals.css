@@ -21499,10 +21499,19 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   .page #experience .experience-timeline-node { top: 4px; left: 0; transform: translateX(-27px); }
   .page #experience .experience-timeline-content {
     width: 100%;
-    height: 280px;
+    height: auto;
+    min-height: 220px;
+    padding: 18px !important;
+    overflow: visible;
     transform: none !important;
     transition: none !important;
     animation: none !important;
+  }
+  .page #experience .experience-timeline-description { font-size: 14px; line-height: 1.45; }
+  .page #experience .experience-timeline-description[data-mobile-description] { font-size: 0; line-height: 1.45; }
+  .page #experience .experience-timeline-description[data-mobile-description]::before {
+    content: attr(data-mobile-description);
+    font-size: 14px;
   }
 }
 .page .tech-icon-svg:has(image:is(

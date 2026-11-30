@@ -184,6 +184,9 @@ export function ExperienceTimeline() {
       title: project.title,
       role: project.role,
       description: project.paragraphs[0],
+      mobileDescription: project.id === "bahalerto"
+        ? "A mobile app and website that help communities prepare for floods."
+        : "A mobile sign language translator designed to support communication.",
       href: `/projects/${project.id}`,
       action: "View project",
     }));
@@ -196,14 +199,15 @@ export function ExperienceTimeline() {
       title: certificate.title,
       role: certificate.issuer,
       description: `Completed ${certificate.date}`,
+      mobileDescription: `Earned the ${certificate.title} certificate.`,
       href: certificate.image,
       action: "View certificate",
     }));
   const events = [
-    { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
+    { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology.", mobileDescription: "Currently pursuing a BS in Information Technology." },
     ...selectedProjects,
     ...selectedCertificates,
-    { kind: "work", stage: "Picker", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery." },
+    { kind: "work", stage: "Picker", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery.", mobileDescription: "Picked customer orders and checked every item for accuracy." },
   ];
 
   useEffect(() => {
@@ -259,7 +263,7 @@ export function ExperienceTimeline() {
               <p className="experience-timeline-category">{event.kind === "education" ? "Education" : event.kind === "project" ? "Projects" : event.kind === "certificate" ? "Certificate" : "Work Experience"}</p>
               <h3>{event.title}</h3>
               <p className="experience-timeline-role">{event.role}</p>
-              <p className="experience-timeline-description">{event.description}</p>
+              <p className="experience-timeline-description" data-mobile-description={"mobileDescription" in event ? event.mobileDescription : event.description}>{event.description}</p>
               {"href" in event && <div className="experience-project-links"><Link className="experience-project-link" href={event.href} target={event.kind === "certificate" ? "_blank" : undefined} rel={event.kind === "certificate" ? "noreferrer" : undefined}>{event.action}</Link></div>}
             </div>
           </article>
