@@ -21442,39 +21442,46 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
 
 @media (max-width: 768px) {
   .page .projects-slider-section > .cert-carousel-wrapper {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    width: calc(100% + 2 * var(--content-gutter,20px)) !important;
+    max-width: calc(100% + 2 * var(--content-gutter,20px)) !important;
+    margin-left: calc(-1 * var(--content-gutter,20px)) !important;
+    margin-right: calc(-1 * var(--content-gutter,20px)) !important;
+    padding: 0 42px !important;
+    overflow: visible !important;
   }
-  .page .projects-slider-section .cert-side-arrow,
+  .page .projects-slider-section .cert-side-arrow { display: flex !important; }
+  .page .projects-slider-section .cert-side-arrow { top: 142px !important; }
   .page .projects-slider-section .cert-carousel-nav { display: none !important; }
   .page .projects-slider-section .projects-slider-scroll {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) !important;
+    display: flex !important;
+    flex-direction: row !important;
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
     padding: 12px 0 20px !important;
-    overflow: visible !important;
-    scroll-snap-type: none !important;
-    gap: 16px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 14px !important;
   }
   .page .projects-slider-section .project-slide-card {
     display: flex !important;
+    flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
+    height: 700px !important;
+    min-height: 700px !important;
     padding: 18px !important;
     transform: none !important;
-    animation: none !important;
     transition: none !important;
-    scroll-snap-align: none !important;
+    scroll-snap-align: center !important;
+    scroll-snap-stop: always !important;
   }
-  .page .projects-slider-section .project-slide-clone { display: none !important; }
+  .page .projects-slider-section .project-slide-media-box,
+  .page .projects-slider-section .cert-card-topbar,
+  .page .projects-slider-section .cert-card-footer { flex-shrink: 0; }
+  .page .projects-slider-section .project-slide-info { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   .page #experience .experience-timeline-row {
     display: block;
     position: relative;
