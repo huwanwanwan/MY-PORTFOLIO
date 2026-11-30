@@ -169,3 +169,43 @@ export default function ExperienceList({ work = false }: { work?: boolean } = {}
   );
 }
 
+export function ExperienceTimeline() {
+  const education = [
+    { kind: "education", level: "COLLEGE - CURRENT", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
+    { kind: "education", level: "JUNIOR & SENIOR HIGH SCHOOL", title: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", role: "AFGBMTS - Graduated", description: "With Honors - Conduct Award" },
+    { kind: "education", level: "HIGH SCHOOL", title: "Marilao Central School", role: "MCS", description: "" },
+    { kind: "education", level: "ELEMENTARY", title: "Nazarenus College and Hospital Foundation, Inc.", role: "NCHFI", description: "" },
+  ];
+  const events = [
+    { kind: "education", level: education[3].level, title: education[3].title, role: education[3].role, description: education[3].description },
+    { kind: "education", level: education[2].level, title: education[2].title, role: education[2].role, description: education[2].description },
+    { kind: "education", level: education[1].level, title: education[1].title, role: education[1].role, description: education[1].description },
+    { kind: "education", level: education[0].level, title: education[0].title, role: education[0].role, description: education[0].description },
+    ...experiencesList.slice(0, 4).map((item) => ({ kind: "project", level: item.level, title: item.title, role: item.role, description: item.description, tags: item.tags, index: item.index })),
+    { kind: "work", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery.", tags: ["Order Picking", "Order Accuracy"] },
+  ];
+
+  return (
+    <div className="experience-alternating-timeline" aria-label="Experience and education timeline">
+      {events.map((event, index) => {
+        const ids = "index" in event ? experienceProjects[event.index] ?? [] : [];
+        const linkedProjects = ids.map((id) => projectsData.find((project) => project.id === id)).filter((project) => project !== undefined);
+        return (
+          <article key={`${event.kind}-${event.title}`} className={`experience-timeline-row ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
+            <span className="experience-timeline-stage" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <span className="experience-timeline-node" aria-hidden="true" />
+            <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
+              <p className="education-level">{event.level}</p>
+              <h3>{event.title}</h3>
+              <p className="experience-timeline-role">{event.role}</p>
+              {event.description && <p className="experience-timeline-description">{event.description}</p>}
+              {"tags" in event && <div className="tag-row">{event.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
+              {linkedProjects.length > 0 && <div className="experience-project-links">{linkedProjects.map((project) => <Link key={project.id} className="experience-project-link" href={`/projects/${project.id}`}>View {project.title}</Link>)}</div>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+

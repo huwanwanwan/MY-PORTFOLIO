@@ -4,7 +4,7 @@ import AboutPortrait from "./about-portrait";
 import ProjectsShowcase from "./projects-showcase";
 import SkillsShowcase from "./skills-showcase";
 import CertificationsShowcase from "./certifications-showcase";
-import ExperienceList from "./experience-list";
+import { ExperienceTimeline } from "./experience-list";
 import ContactHub from "./contact-hub";
 
 const educationIcons = {
@@ -547,56 +547,7 @@ export function ExperienceSection({
         </Heading>
         <p>A look at my work experience, the projects I&apos;ve built, and what I&apos;ve learned along the way.</p>
       </div>
-      <div className="experience-education-grid">
-        <div className="journey-column">
-          <h2 className="journey-column-heading">Project Experience</h2>
-          <ExperienceList />
-        </div>
-        <div className="journey-column">
-          <h2 className="journey-column-heading">Education</h2>
-          <article className="journey-entry scroll-reveal" data-scroll-reveal>
-            <span className="journey-index"><EducationIcon name="code" /></span>
-            <div>
-              <p className="education-level">College: Current</p>
-              <h4>Bachelor of Science in Information Technology</h4>
-              <p className="journey-role">Pambayang Dalubhasaan ng Marilao (PDM)</p>
-              <p>Currently pursuing a BS in Information Technology.</p>
-            </div>
-          </article>
-          <article className="journey-entry scroll-reveal" data-scroll-reveal>
-            <span className="journey-index"><EducationIcon name="graduation" /></span>
-            <div>
-              <p className="education-level">Junior &amp; Senior High School</p>
-              <h4>Assemblywoman Felicita&apos;s G. Bernardino Memorial Trade School</h4>
-              <p className="journey-role">AFGBMTS · Graduated</p>
-              <div className="education-honor-badges">
-                <span className="education-honor-tag">★ With Honors</span>
-                <span className="education-honor-tag">🏅 Conduct Award</span>
-              </div>
-            </div>
-          </article>
-          <article className="journey-entry scroll-reveal" data-scroll-reveal>
-            <span className="journey-index"><EducationIcon name="book" /></span>
-            <div>
-              <p className="education-level">High School</p>
-              <h4>Marilao Central School</h4>
-              <p className="journey-role">MCS</p>
-            </div>
-          </article>
-          <article className="journey-entry scroll-reveal" data-scroll-reveal>
-            <span className="journey-index"><EducationIcon name="school" /></span>
-            <div>
-              <p className="education-level">Elementary</p>
-              <h4>Nazarenus College and Hospital Foundation, Inc.</h4>
-              <p className="journey-role">NCHFI</p>
-            </div>
-          </article>
-
-          <h2 className="journey-column-heading">Work Experience</h2>
-          <ExperienceList work />
-
-        </div>
-      </div>
+      <ExperienceTimeline />
       <CertificationsShowcase variant={slider ? "carousel" : "scrollable"} />
     </section>
   );

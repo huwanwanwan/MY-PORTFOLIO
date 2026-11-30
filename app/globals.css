@@ -21283,78 +21283,6 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   margin: 0 0 20px;
 }
 
-/* Dark animated timeline inspired by the supplied portfolio reference. */
-.page #experience.experience-reference {
-  --timeline-red: #ed252c;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(48px, 7vw, 92px) clamp(22px, 5vw, 72px) 72px;
-  color: #f4f3f2;
-  background: #08090b;
-  border: 1px solid rgba(255,255,255,.055);
-  border-radius: 4px;
-}
-.page #experience.experience-reference::before {
-  content: "JUAN MILITANTE  /  DEVELOPER\A EXPERIENCE  /  EDUCATION\A PROJECTS  /  LEARNING";
-  position: absolute;
-  z-index: -1;
-  inset: 3% -4% auto;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,.055);
-  white-space: pre;
-  font-family: var(--font-display, Impact, sans-serif);
-  font-size: clamp(58px, 10vw, 150px);
-  font-weight: 900;
-  line-height: 2.85;
-  letter-spacing: -.055em;
-  pointer-events: none;
-  animation: experience-watermark-drift 32s ease-in-out infinite alternate;
-}
-.page #experience > .editorial-heading { position: relative; z-index: 1; margin: 0 auto 54px; }
-.page #experience > .editorial-heading .editorial-eyebrow { color: #ff696b; }
-.page #experience > .editorial-heading .editorial-title { color: #f7f5f4; }
-.page #experience > .editorial-heading .heading-highlight { background: transparent; color: inherit; }
-.page #experience > .editorial-heading > p:last-child { color: #a2a2a7; }
-.page #experience .experience-education-grid { position: relative; z-index: 1; gap: clamp(26px, 5vw, 76px); }
-.page #experience .journey-column { min-width: 0; }
-.page #experience .journey-column + .journey-column { border-color: rgba(237,37,44,.32); }
-.page #experience .journey-column-heading { color: #f6f4f3; }
-.page #experience .journey-entry { padding: 22px 20px; margin: 0 0 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); box-shadow: 0 16px 42px rgba(0,0,0,.18); transition: transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease; }
-.page #experience .journey-entry:hover { transform: translateY(-5px); border-color: rgba(237,37,44,.55); background: linear-gradient(135deg,rgba(237,37,44,.09),rgba(255,255,255,.025)); box-shadow: 0 20px 48px rgba(0,0,0,.3),0 0 28px rgba(237,37,44,.08); }
-.page #experience .journey-entry::before { display: none; }
-.page #experience .journey-index { top: 5px; border-color: #08090b; outline-color: rgba(237,37,44,.45); background: var(--timeline-red); box-shadow: 0 0 17px rgba(237,37,44,.48); animation: experience-marker-pulse 2.8s ease-in-out infinite; }
-.page #experience .journey-entry .education-level { color: #ff5157; font-family: var(--font-mono,monospace); font-size: 10px; font-weight: 750; letter-spacing: .22em; text-transform: uppercase; }
-.page #experience .journey-entry h4 { color: #f6f4f3; font-size: clamp(17px,1.5vw,22px); font-weight: 700; }
-.page #experience .journey-entry > div > p:not(.education-level) { color: #a7a6ac; }
-.page #experience .journey-entry .tag-row > span { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.045); color: #dedde0; }
-.page #experience .experience-project-link { border-color: rgba(237,37,44,.32); color: #ff7377; }
-.page #experience .experience-project-link:hover { background: rgba(237,37,44,.14); }
-.page #experience .education-honor-tag { color: #ff7779; }
-.page #experience .cert-gallery-section { position: relative; z-index: 1; }
-.page #experience .cert-category-title { color: #f6f4f3; }
-@keyframes experience-marker-pulse { 0%,100% { box-shadow: 0 0 10px rgba(237,37,44,.3); } 50% { box-shadow: 0 0 22px rgba(237,37,44,.75); } }
-@keyframes experience-watermark-drift { from { transform: translate3d(-1.5%,0,0); } to { transform: translate3d(1.5%,-1.5%,0); } }
-@media (min-width: 801px) {
-  .page #experience .journey-column:first-child .journey-entry:nth-of-type(even) { transform: translateX(16px); }
-  .page #experience .journey-column:first-child .journey-entry:nth-of-type(odd) { transform: translateX(-8px); }
-  .page #experience .journey-column:nth-child(2) .journey-entry:nth-of-type(odd) { transform: translateX(10px); }
-  .page #experience .journey-column .journey-entry[data-reveal-visible="true"] { animation: experience-card-arrive .7s cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(var(--reveal-delay, 0ms) + var(--timeline-order, 0) * 70ms); }
-}
-@keyframes experience-card-arrive { from { opacity: 0; translate: 0 24px; filter: blur(5px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
-@media (max-width: 800px) {
-  .page #experience.experience-reference { padding: 42px 20px 54px; }
-  .page #experience .experience-education-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
-  .page #experience .journey-column + .journey-column { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(237,37,44,.28); }
-  .page #experience .journey-entry { gap: 13px; padding: 18px 15px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page #experience.experience-reference::before,
-  .page #experience .journey-index { animation: none; }
-  .page #experience .journey-entry { transition: none; }
-  .page #experience .journey-column .journey-entry[data-reveal-visible="true"] { animation: none; }
-}
-
 /* Shared by home badges and the skills grid. Keep monochrome silhouettes
    readable and give colored artwork an edge against either card surface. */
 .page .tech-icon-svg:has(image) {
@@ -21362,6 +21290,107 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
 }
 .page.dark .tech-icon-svg:has(image) {
   filter: drop-shadow(0 0 0.45px rgb(255 255 255 / 65%));
+}
+
+/* Centered alternating timeline; colors inherit the portfolio's active theme. */
+.page #experience .experience-alternating-timeline {
+  position: relative;
+  width: min(100%, 1040px);
+  margin: 44px auto 64px;
+  padding: 8px 0;
+}
+.page #experience .experience-alternating-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.page #experience .experience-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr);
+  align-items: center;
+  min-height: 190px;
+  margin: 0 0 26px;
+}
+.page #experience .experience-timeline-content {
+  width: min(100%, 440px);
+  padding: clamp(18px,2.4vw,28px);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--canvas);
+  box-shadow: 0 10px 30px rgb(20 24 35 / 7%);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.page #experience .experience-timeline-content:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 34px rgb(20 24 35 / 12%);
+}
+.page #experience .timeline-row-left .experience-timeline-content { grid-column: 1; justify-self: end; }
+.page #experience .timeline-row-right .experience-timeline-content { grid-column: 3; justify-self: start; }
+.page #experience .experience-timeline-node {
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--canvas);
+  border-radius: 50%;
+  outline: 2px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.page #experience .experience-timeline-stage {
+  grid-row: 1;
+  color: color-mix(in srgb,var(--accent) 60%,transparent);
+  font-size: clamp(36px,5.4vw,68px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+.page #experience .timeline-row-left .experience-timeline-stage { grid-column: 3; padding-left: 18px; }
+.page #experience .timeline-row-right .experience-timeline-stage { grid-column: 1; justify-self: end; padding-right: 18px; }
+.page #experience .experience-timeline-content .education-level {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.page #experience .experience-timeline-content h3 {
+  margin: 0;
+  color: var(--section-ink);
+  font-size: clamp(18px,2vw,23px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.page #experience .experience-timeline-role,
+.page #experience .experience-timeline-description { margin: 7px 0 0; color: var(--text-secondary); line-height: 1.6; }
+.page #experience .experience-timeline-content .tag-row { margin-top: 12px; }
+.page #experience .experience-timeline-content .experience-project-links { margin-top: 12px; }
+.page #experience .experience-timeline-content[data-reveal-visible="true"] { animation: experience-timeline-enter .55s cubic-bezier(.2,.7,.25,1) both; }
+.page #experience .timeline-row-left .experience-timeline-content[data-reveal-visible="true"] { animation-name: experience-timeline-enter-left; }
+@keyframes experience-timeline-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes experience-timeline-enter-left { from { opacity: 0; transform: translate(-18px,18px); } to { opacity: 1; transform: translate(0,0); } }
+@media (max-width: 700px) {
+  .page #experience .experience-alternating-timeline { margin: 32px auto 46px; padding-left: 28px; }
+  .page #experience .experience-alternating-timeline::before { left: 8px; }
+  .page #experience .experience-timeline-row { display: block; min-height: 0; margin: 0 0 18px; }
+  .page #experience .experience-timeline-node { position: absolute; top: 24px; left: 0; transform: translateX(-27px); }
+  .page #experience .experience-timeline-stage { display: none; }
+  .page #experience .experience-timeline-content { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page #experience .experience-timeline-content,
+  .page #experience .experience-timeline-content:hover { transition: none; transform: none; }
+  .page #experience .experience-timeline-content[data-reveal-visible="true"] { animation: none; }
 }
 .page .tech-icon-svg:has(image:is(
   [href="/tech/express.svg"], [href="/tech/github.svg"],
