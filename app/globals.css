@@ -21331,6 +21331,10 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   min-height: 190px;
   margin: 0 0 26px;
 }
+.page #experience .experience-timeline-row.school-marker-row {
+  min-height: 112px;
+  margin-bottom: 12px;
+}
 .page #experience .experience-timeline-content {
   display: flex;
   flex-direction: column;

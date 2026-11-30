@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { projectsData } from "../data/projects-data";
+import { certificationsData } from "../data/certifications-data";
 
 export interface ExperienceItem {
   index: string;
@@ -174,18 +175,35 @@ export default function ExperienceList({ work = false }: { work?: boolean } = {}
 export function ExperienceTimeline() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const [activePosition, setActivePosition] = useState({ index: 0, top: 0 });
-  const education = [
-    { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
-    { kind: "education", level: "SENIOR HIGH SCHOOL", stage: "AFGBMTS", title: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", role: "AFGBMTS - Graduated", description: "With Honors - Conduct Award" },
-    { kind: "education", level: "HIGH SCHOOL", stage: "MCS", title: "Marilao Central School", role: "MCS", description: "" },
-    { kind: "education", level: "ELEMENTARY", stage: "NCHFI", title: "Nazarenus College and Hospital Foundation, Inc.", role: "NCHFI", description: "" },
-  ];
+  const selectedProjects = projectsData
+    .filter((project) => project.id === "sigla" || project.id === "bahalerto")
+    .map((project) => ({
+      kind: "project",
+      level: project.period,
+      title: project.title,
+      role: project.role,
+      description: project.paragraphs[0],
+      href: `/projects/${project.id}`,
+      action: "View project",
+    }));
+  const selectedCertificates = certificationsData
+    .filter((certificate) => certificate.id === "aws-cloud-practitioner" || certificate.id === "operating-systems-basics")
+    .map((certificate) => ({
+      kind: "certificate",
+      level: "CERTIFICATE",
+      title: certificate.title,
+      role: certificate.issuer,
+      description: `Completed ${certificate.date}`,
+      href: certificate.image,
+      action: "View certificate",
+    }));
   const events = [
-    { kind: "education", level: education[3].level, stage: education[3].stage, title: education[3].title, role: education[3].role, description: education[3].description },
-    { kind: "education", level: education[2].level, stage: education[2].stage, title: education[2].title, role: education[2].role, description: education[2].description },
-    { kind: "education", level: education[1].level, stage: education[1].stage, title: education[1].title, role: education[1].role, description: education[1].description },
-    { kind: "education", level: education[0].level, stage: education[0].stage, title: education[0].title, role: education[0].role, description: education[0].description },
-    ...experiencesList.slice(0, 4).map((item) => ({ kind: "project", level: item.level, title: item.title, role: item.role, description: item.description, tags: item.tags, index: item.index })),
+    { kind: "school", stage: "NCHFI" },
+    { kind: "school", stage: "MCS" },
+    { kind: "school", stage: "AFGBMTS" },
+    { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
+    ...selectedProjects,
+    ...selectedCertificates,
     { kind: "work", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery." },
   ];
 
@@ -234,19 +252,17 @@ export function ExperienceTimeline() {
     <div ref={timelineRef} className="experience-alternating-timeline" aria-label="Experience and education timeline" style={{ "--active-line-height": `${activePosition.top}px` } as CSSProperties}>
       <span className="experience-timeline-active-point" aria-hidden="true" style={{ top: activePosition.top }} />
       {events.map((event, index) => {
-        const ids = "index" in event ? experienceProjects[event.index] ?? [] : [];
-        const linkedProjects = ids.map((id) => projectsData.find((project) => project.id === id)).filter((project) => project !== undefined);
         return (
-          <article key={`${event.kind}-${event.title}`} className={`experience-timeline-row ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
-            <span className={`experience-timeline-stage ${"stage" in event ? "experience-timeline-school-stage" : ""}`} aria-hidden="true">{"stage" in event ? event.stage : String(index + 1).padStart(2, "0")}</span>
+          <article key={`${event.kind}-${index}`} className={`experience-timeline-row ${event.kind === "school" ? "school-marker-row" : ""} ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
+            <span className={`experience-timeline-stage ${event.kind === "school" ? "experience-timeline-school-stage" : ""}`} aria-hidden="true">{"stage" in event ? event.stage : String(index + 1).padStart(2, "0")}</span>
             <span className="experience-timeline-node" data-current={activePosition.index === index ? "true" : undefined} aria-hidden="true" />
-            <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
+            {event.kind !== "school" && <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
               <p className="education-level">{event.level}</p>
               <h3>{event.title}</h3>
               <p className="experience-timeline-role">{event.role}</p>
-              {event.description && <p className="experience-timeline-description">{event.description}</p>}
-              {linkedProjects.length > 0 && <div className="experience-project-links">{linkedProjects.map((project) => <Link key={project.id} className="experience-project-link" href={`/projects/${project.id}`}>View {project.title}</Link>)}</div>}
-            </div>
+              <p className="experience-timeline-description">{event.description}</p>
+              {"href" in event && <div className="experience-project-links"><Link className="experience-project-link" href={event.href} target={event.kind === "certificate" ? "_blank" : undefined} rel={event.kind === "certificate" ? "noreferrer" : undefined}>{event.action}</Link></div>}
+            </div>}
           </article>
         );
       })}
