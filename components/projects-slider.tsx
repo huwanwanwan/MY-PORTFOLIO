@@ -288,7 +288,7 @@ export default function ProjectsSlider() {
                 key={`${project.id}-${index}`}
                 aria-hidden={isClone || undefined}
                 inert={isClone || undefined}
-                className="project-slide-card scroll-reveal"
+                className={`project-slide-card scroll-reveal${isClone ? " project-slide-clone" : ""}`}
                 data-scroll-reveal
                 data-reveal-delay={(index % 4) * 80}
               >

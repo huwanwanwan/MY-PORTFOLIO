@@ -21433,6 +21433,71 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   .page #experience .experience-alternating-timeline::after { transition: none; }
   .page #experience .experience-timeline-content[data-reveal-visible="true"] { animation: none; }
 }
+
+/* Keep project slides even-height and keep navigation clear of card titles. */
+.page .projects-slider-scroll { align-items: stretch !important; }
+.page .projects-slider-scroll > .project-slide-card { align-self: stretch !important; height: auto !important; }
+.page .projects-slider-section > .cert-carousel-wrapper > .cert-side-arrow { top: clamp(170px,16vw,225px); }
+.page #experience .experience-timeline-stage { min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+
+@media (max-width: 768px) {
+  .page .projects-slider-section > .cert-carousel-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .page .projects-slider-section .cert-side-arrow,
+  .page .projects-slider-section .cert-carousel-nav { display: none !important; }
+  .page .projects-slider-section .projects-slider-scroll {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 12px 0 20px !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    gap: 16px !important;
+  }
+  .page .projects-slider-section .project-slide-card {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 18px !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    scroll-snap-align: none !important;
+  }
+  .page .projects-slider-section .project-slide-clone { display: none !important; }
+  .page #experience .experience-timeline-row {
+    display: block;
+    position: relative;
+    min-height: 0;
+    margin: 0 0 22px;
+    padding-left: 28px;
+  }
+  .page #experience .experience-timeline-stage {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+  .page #experience .experience-timeline-node { top: 4px; left: 0; transform: translateX(-27px); }
+  .page #experience .experience-timeline-content {
+    width: 100%;
+    height: 280px;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
 .page .tech-icon-svg:has(image:is(
   [href="/tech/express.svg"], [href="/tech/github.svg"],
   [href="/tech/flask.svg"], [href="/tech/chatgpt.svg"],
