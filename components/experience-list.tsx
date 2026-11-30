@@ -179,6 +179,7 @@ export function ExperienceTimeline() {
     .filter((project) => project.id === "sigla" || project.id === "bahalerto")
     .map((project) => ({
       kind: "project",
+      stage: project.id === "bahalerto" ? "BAHAlerto" : "SigLa",
       level: project.period,
       title: project.title,
       role: project.role,
@@ -190,6 +191,7 @@ export function ExperienceTimeline() {
     .filter((certificate) => certificate.id === "aws-cloud-practitioner" || certificate.id === "operating-systems-basics")
     .map((certificate) => ({
       kind: "certificate",
+      stage: certificate.id === "aws-cloud-practitioner" ? "AWS" : "Cisco",
       level: "CERTIFICATE",
       title: certificate.title,
       role: certificate.issuer,
@@ -201,7 +203,7 @@ export function ExperienceTimeline() {
     { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
     ...selectedProjects,
     ...selectedCertificates,
-    { kind: "work", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery." },
+    { kind: "work", stage: "Picker", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery." },
   ];
 
   useEffect(() => {
