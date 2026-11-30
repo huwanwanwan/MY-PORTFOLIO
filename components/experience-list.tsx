@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { projectsData } from "../data/projects-data";
 
@@ -170,6 +171,8 @@ export default function ExperienceList({ work = false }: { work?: boolean } = {}
 }
 
 export function ExperienceTimeline() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [activePosition, setActivePosition] = useState({ index: 0, top: 0 });
   const education = [
     { kind: "education", level: "COLLEGE - CURRENT", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
     { kind: "education", level: "JUNIOR & SENIOR HIGH SCHOOL", title: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", role: "AFGBMTS - Graduated", description: "With Honors - Conduct Award" },
@@ -185,15 +188,60 @@ export function ExperienceTimeline() {
     { kind: "work", level: "WORK EXPERIENCE - 4 MONTHS", title: "Lazada", role: "Warehouse Picker", description: "Found and collected items listed in customer orders and checked each item for accuracy before delivery.", tags: ["Order Picking", "Order Accuracy"] },
   ];
 
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    let frame = 0;
+    const updateActivePoint = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = timeline.getBoundingClientRect();
+        const rows = Array.from(timeline.querySelectorAll<HTMLElement>(".experience-timeline-row"));
+        if (!rows.length) return;
+        const viewportFocus = window.innerHeight * 0.48;
+        let closestIndex = 0;
+        let closestDistance = Number.POSITIVE_INFINITY;
+
+        rows.forEach((row, index) => {
+          const rowBounds = row.getBoundingClientRect();
+          const distance = Math.abs(rowBounds.top + rowBounds.height / 2 - viewportFocus);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = index;
+          }
+        });
+
+        const activeNode = rows[closestIndex].querySelector<HTMLElement>(".experience-timeline-node");
+        if (!activeNode) return;
+        const nodeBounds = activeNode.getBoundingClientRect();
+        const top = nodeBounds.top + nodeBounds.height / 2 - bounds.top;
+        setActivePosition((current) => current.index === closestIndex && Math.abs(current.top - top) < 1
+          ? current
+          : { index: closestIndex, top });
+      });
+    };
+
+    updateActivePoint();
+    window.addEventListener("scroll", updateActivePoint, { passive: true });
+    window.addEventListener("resize", updateActivePoint);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActivePoint);
+      window.removeEventListener("resize", updateActivePoint);
+    };
+  }, []);
+
   return (
-    <div className="experience-alternating-timeline" aria-label="Experience and education timeline">
+    <div ref={timelineRef} className="experience-alternating-timeline" aria-label="Experience and education timeline">
+      <span className="experience-timeline-active-point" aria-hidden="true" style={{ top: activePosition.top }} />
       {events.map((event, index) => {
         const ids = "index" in event ? experienceProjects[event.index] ?? [] : [];
         const linkedProjects = ids.map((id) => projectsData.find((project) => project.id === id)).filter((project) => project !== undefined);
         return (
           <article key={`${event.kind}-${event.title}`} className={`experience-timeline-row ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
             <span className="experience-timeline-stage" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <span className="experience-timeline-node" aria-hidden="true" />
+            <span className="experience-timeline-node" data-current={activePosition.index === index ? "true" : undefined} aria-hidden="true" />
             <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
               <p className="education-level">{event.level}</p>
               <h3>{event.title}</h3>
