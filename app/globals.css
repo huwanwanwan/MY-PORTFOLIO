@@ -21382,12 +21382,13 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
 }
 .page #experience .experience-timeline-school-stage {
   max-width: 100%;
-  color: var(--accent);
-  font-size: clamp(12px,1.2vw,16px);
-  font-weight: 800;
-  line-height: 1.45;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  color: var(--section-ink);
+  font-family: "Segoe Script","Comic Sans MS",cursive;
+  font-size: clamp(17px,1.8vw,25px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 .page #experience .experience-timeline-stage {

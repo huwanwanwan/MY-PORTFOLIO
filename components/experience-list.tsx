@@ -175,10 +175,10 @@ export function ExperienceTimeline() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const [activePosition, setActivePosition] = useState({ index: 0, top: 0 });
   const education = [
-    { kind: "education", level: "COLLEGE - CURRENT", stage: "BSIT - COLLEGE", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
-    { kind: "education", level: "SENIOR HIGH SCHOOL", stage: "AFGBMTS - SENIOR HIGH", title: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", role: "AFGBMTS - Graduated", description: "With Honors - Conduct Award" },
-    { kind: "education", level: "HIGH SCHOOL", stage: "MCS - HIGH SCHOOL", title: "Marilao Central School", role: "MCS", description: "" },
-    { kind: "education", level: "ELEMENTARY", stage: "NAZARENUS - ELEMENTARY", title: "Nazarenus College and Hospital Foundation, Inc.", role: "NCHFI", description: "" },
+    { kind: "education", level: "COLLEGE - CURRENT", stage: "Pambayang Dalubhasaan ng Marilao", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
+    { kind: "education", level: "SENIOR HIGH SCHOOL", stage: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", title: "Assemblywoman Felicita's G. Bernardino Memorial Trade School", role: "AFGBMTS - Graduated", description: "With Honors - Conduct Award" },
+    { kind: "education", level: "HIGH SCHOOL", stage: "Marilao Central School", title: "Marilao Central School", role: "MCS", description: "" },
+    { kind: "education", level: "ELEMENTARY", stage: "Nazarenus College and Hospital Foundation, Inc.", title: "Nazarenus College and Hospital Foundation, Inc.", role: "NCHFI", description: "" },
   ];
   const events = [
     { kind: "education", level: education[3].level, stage: education[3].stage, title: education[3].title, role: education[3].role, description: education[3].description },
@@ -213,10 +213,7 @@ export function ExperienceTimeline() {
           }
         });
 
-        const activeNode = rows[closestIndex].querySelector<HTMLElement>(".experience-timeline-node");
-        if (!activeNode) return;
-        const nodeBounds = activeNode.getBoundingClientRect();
-        const top = nodeBounds.top + nodeBounds.height / 2 - bounds.top;
+        const top = Math.max(0, Math.min(bounds.height, viewportFocus - bounds.top));
         setActivePosition((current) => current.index === closestIndex && Math.abs(current.top - top) < 1
           ? current
           : { index: closestIndex, top });
