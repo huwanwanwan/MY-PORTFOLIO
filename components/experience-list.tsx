@@ -198,9 +198,6 @@ export function ExperienceTimeline() {
       action: "View certificate",
     }));
   const events = [
-    { kind: "school", stage: "NCHFI" },
-    { kind: "school", stage: "MCS" },
-    { kind: "school", stage: "AFGBMTS" },
     { kind: "education", level: "COLLEGE - CURRENT", stage: "PDM", title: "Bachelor of Science in Information Technology", role: "Pambayang Dalubhasaan ng Marilao (PDM)", description: "Currently pursuing a BS in Information Technology." },
     ...selectedProjects,
     ...selectedCertificates,
@@ -253,16 +250,16 @@ export function ExperienceTimeline() {
       <span className="experience-timeline-active-point" aria-hidden="true" style={{ top: activePosition.top }} />
       {events.map((event, index) => {
         return (
-          <article key={`${event.kind}-${index}`} className={`experience-timeline-row ${event.kind === "school" ? "school-marker-row" : ""} ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
-            <span className={`experience-timeline-stage ${event.kind === "school" ? "experience-timeline-school-stage" : ""}`} aria-hidden="true">{"stage" in event ? event.stage : String(index + 1).padStart(2, "0")}</span>
+          <article key={`${event.kind}-${index}`} className={`experience-timeline-row ${index % 2 === 0 ? "timeline-row-left" : "timeline-row-right"}`}>
+            <span className="experience-timeline-stage" aria-hidden="true">{"stage" in event ? event.stage : String(index + 1).padStart(2, "0")}</span>
             <span className="experience-timeline-node" data-current={activePosition.index === index ? "true" : undefined} aria-hidden="true" />
-            {event.kind !== "school" && <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
+            <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
               <p className="education-level">{event.level}</p>
               <h3>{event.title}</h3>
               <p className="experience-timeline-role">{event.role}</p>
               <p className="experience-timeline-description">{event.description}</p>
               {"href" in event && <div className="experience-project-links"><Link className="experience-project-link" href={event.href} target={event.kind === "certificate" ? "_blank" : undefined} rel={event.kind === "certificate" ? "noreferrer" : undefined}>{event.action}</Link></div>}
-            </div>}
+            </div>
           </article>
         );
       })}
