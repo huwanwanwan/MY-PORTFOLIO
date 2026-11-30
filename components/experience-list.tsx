@@ -254,7 +254,7 @@ export function ExperienceTimeline() {
             <span className="experience-timeline-stage" aria-hidden="true">{"stage" in event ? event.stage : String(index + 1).padStart(2, "0")}</span>
             <span className="experience-timeline-node" data-current={activePosition.index === index ? "true" : undefined} aria-hidden="true" />
             <div className="experience-timeline-content scroll-reveal" data-scroll-reveal>
-              <p className="education-level">{event.level}</p>
+              <p className="experience-timeline-category">{event.kind === "education" ? "Education" : event.kind === "project" ? "Projects" : event.kind === "certificate" ? "Certificate" : "Work Experience"}</p>
               <h3>{event.title}</h3>
               <p className="experience-timeline-role">{event.role}</p>
               <p className="experience-timeline-description">{event.description}</p>

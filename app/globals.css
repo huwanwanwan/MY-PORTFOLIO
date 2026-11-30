@@ -21344,9 +21344,9 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .page #experience .experience-timeline-content:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb,var(--accent) 72%,var(--card-border));
-  box-shadow: 0 16px 38px rgb(20 24 35 / 15%);
+  transform: scale(1.025);
+  border-color: color-mix(in srgb,var(--card-border) 82%,var(--ink));
+  box-shadow: 0 12px 32px rgb(20 24 35 / 10%);
 }
 .page #experience .timeline-row-left .experience-timeline-content { grid-column: 1; justify-self: end; }
 .page #experience .timeline-row-right .experience-timeline-content { grid-column: 3; justify-self: start; }
@@ -21392,7 +21392,7 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
 }
 .page #experience .timeline-row-left .experience-timeline-stage { grid-column: 3; padding-left: 18px; }
 .page #experience .timeline-row-right .experience-timeline-stage { grid-column: 1; justify-self: end; padding-right: 18px; }
-.page #experience .experience-timeline-content .education-level {
+.page #experience .experience-timeline-category {
   margin: 0 0 8px;
   color: var(--accent);
   font-size: 11px;
