@@ -21309,6 +21309,20 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   background: var(--line);
   transform: translateX(-50%);
 }
+.page #experience .experience-alternating-timeline::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: var(--active-line-height,0px);
+  background: linear-gradient(to bottom,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent));
+  box-shadow: 0 0 10px color-mix(in srgb,var(--accent) 70%,transparent);
+  transform: translateX(-50%);
+  transition: height .18s ease-out;
+  pointer-events: none;
+}
 .page #experience .experience-timeline-row {
   position: relative;
   display: grid;
@@ -21318,8 +21332,10 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   margin: 0 0 26px;
 }
 .page #experience .experience-timeline-content {
-  width: min(100%, 550px);
-  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 300px;
   padding: clamp(20px,2.8vw,32px);
   border: 1px solid color-mix(in srgb,var(--card-border) 82%,var(--ink));
   border-radius: 14px;
@@ -21364,6 +21380,16 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   transition: top .18s ease-out;
   pointer-events: none;
 }
+.page #experience .experience-timeline-school-stage {
+  max-width: 100%;
+  color: var(--accent);
+  font-size: clamp(12px,1.2vw,16px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
 .page #experience .experience-timeline-stage {
   grid-row: 1;
   color: color-mix(in srgb,var(--accent) 72%,var(--canvas));
@@ -21394,7 +21420,7 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
 .page #experience .experience-timeline-role,
 .page #experience .experience-timeline-description { margin: 7px 0 0; color: var(--text-secondary); line-height: 1.6; }
 .page #experience .experience-timeline-content .tag-row { margin-top: 12px; }
-.page #experience .experience-timeline-content .experience-project-links { margin-top: 12px; }
+.page #experience .experience-timeline-content .experience-project-links { margin-top: auto; padding-top: 12px; }
 .page #experience .experience-timeline-content[data-reveal-visible="true"] { animation: experience-timeline-enter .55s cubic-bezier(.2,.7,.25,1) both; }
 .page #experience .timeline-row-left .experience-timeline-content[data-reveal-visible="true"] { animation-name: experience-timeline-enter-left; }
 @keyframes experience-timeline-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -21404,15 +21430,17 @@ html[data-theme="dark"] body .page .profile-intro .hero-name {
   .page #experience .experience-alternating-timeline::before { left: 8px; }
   .page #experience .experience-timeline-row { display: block; min-height: 0; margin: 0 0 18px; }
   .page #experience .experience-timeline-node { position: absolute; top: 24px; left: 0; transform: translateX(-27px); }
+  .page #experience .experience-alternating-timeline::after,
   .page #experience .experience-timeline-active-point { left: 8px; }
   .page #experience .experience-timeline-stage { display: none; }
-  .page #experience .experience-timeline-content { width: 100%; }
+  .page #experience .experience-timeline-content { width: 100%; height: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page #experience .experience-timeline-content,
   .page #experience .experience-timeline-content:hover { transition: none; transform: none; }
   .page #experience .experience-timeline-active-point,
   .page #experience .experience-timeline-node { transition: none; }
+  .page #experience .experience-alternating-timeline::after { transition: none; }
   .page #experience .experience-timeline-content[data-reveal-visible="true"] { animation: none; }
 }
 .page .tech-icon-svg:has(image:is(
