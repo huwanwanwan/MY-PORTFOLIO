@@ -354,15 +354,15 @@ export const projectsData: ProjectItem[] = [
 
     title: "Isla Arena",
     category: "Games & Animation",
-    type: "3D Battle Arena · Unity Class Project",
+    type: "3D Battle Arena · IPT Project",
     role: "Team Member · Game Development",
-    period: "College Game Dev Class Project",
+    period: "IPT Project",
     chronologicalIndex: 14,
     featuredIndex: 15,
     isFeatured: true,
     paragraphs: [
-      "Isla Arena is a team project created in Unity for our Game Development class. Set on a mysterious tropical island, the game challenges players to navigate combat zones and survive enemy waves.",
-      "As one of the team members, I contributed to the game's development alongside my classmates, collaborating on its gameplay and overall experience.",
+      "Isla Arena is a team project developed in Unity for IPT. Set on a mysterious tropical island, the game challenges players to navigate combat zones and survive enemy waves.",
+      "As one of the team members, I contributed to the project’s development and collaborated with the team on its gameplay and overall experience.",
     ],
     highlights: [
       { label: "Game Environment", value: "3D Tropical Island Combat Arena & Level Design" },
