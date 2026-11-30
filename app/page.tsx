@@ -39,10 +39,6 @@ export default function Home() {
           <path d="M0 179C410 180 520 165 710 174S1035 202 1220 161C1390 128 1460 83 1600 91V180H0Z" fill="url(#hero-wave-shadow)"/>
         </svg>
         <div className="profile-copy">
-          <p className="eyebrow">
-            <span className="availability-dot" aria-hidden="true" />
-            WEB &amp; MOBILE DEVELOPER
-          </p>
           <h1 id="home-heading">
             <span>Hi, I&apos;m Juan</span>
             <span className="hero-name">Web &amp; Mobile Developer</span>
